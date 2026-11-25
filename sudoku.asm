@@ -45,7 +45,7 @@ UNIT_CELLS:
 section .text
 	global _start
 
-; Mask lookup tables, from the same formulas as the cpp version.
+; Mask lookup tables built at startup from value -> 1 << (value - 1) ^ EXCL.
 init_tables:
 	lea rdi, [undetermined]
 	mov eax, excl_mask

@@ -1,3 +1,5 @@
+# -N merges the load segments, which saves about 1.1 KiB of file padding.
+
 run:
 	nasm -felf64 sudoku.asm
 	ld.gold -s -static -N -o sudoku sudoku.o
@@ -11,7 +13,7 @@ test:
 test_5k:
 	nasm -felf64 sudoku.asm
 	ld.gold -s -static -N -o sudoku sudoku.o
-	cat ./unsolved/5000.txt | ./sudoku | ./validator.py
+	cat ./unsolved/5000.txt | ./sudoku | python3 validator.py
 
 build:
 	nasm -felf64 sudoku.asm
