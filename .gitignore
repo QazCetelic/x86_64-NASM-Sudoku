@@ -1,10 +1,5 @@
-/.gdb_history
-/Makefile
-/benchmarks 1 million.txt
-/benchmarks.csv
-/benchmarks.ods
-/Development Makefile
 /notes.txt
+/__pycache__
 /sudoku.o
 /output
 /solved

@@ -52,29 +52,42 @@ def check_grid():
 valid_cnt = 0
 invalid_cnt = 0
 
-with open("./output.txt", "rb") as f:
-	contents = f.read()
-	for b in contents:
-		c = chr(b)
-		if c.isspace():
-			continue
+import sys
 
-		if c == '?':
-			grid[grid_index] = 0
-		elif c.isdigit():
-			grid[grid_index] = b - ord('0')
-		grid_index += 1
-		if grid_index == 81:
-			valid = check_grid()
-			if valid:
-				valid_cnt += 1
-			else:
-				invalid_cnt += 1
-			grid_index = 0
+invalid_sudokus = []
+data = sys.stdin.buffer.read()
+for b in data:
+	c = chr(b)
+	if c.isspace():
+		continue
+
+	if c == '?':
+		grid[grid_index] = 0
+	elif c.isdigit():
+		grid[grid_index] = b - ord('0')
+	grid_index += 1
+	if grid_index == 81:
+		valid = check_grid()
+		if valid:
+			valid_cnt += 1
+		else:
+			invalid_cnt += 1
+			sudoku = f"{invalid_cnt}:\n"
+			for field in range(81):
+				if grid[field] == 0:
+					sudoku += "?"
+				else:
+					sudoku += chr(grid[field] + ord('0'))
+				if field % 9 == 8:
+					sudoku += "\n"
+			invalid_sudokus.append(sudoku)
+		grid_index = 0
 
 if invalid_cnt > 0:
 	total_cnt = valid_cnt + invalid_cnt
 	print(f"{invalid_cnt}/{total_cnt} sudokus are invalid!")
+	for sudoku in invalid_sudokus:
+		print(sudoku)
 	exit(1)
 else:
 	print(f"All {valid_cnt} sudokus are valid")
