@@ -2,12 +2,12 @@
 
 Sudoku solver written in x86-64 NASM assembly.
 It is statically compiled and doesn't rely on the C stdlib, but does rely on Linux syscalls for I/O and is thus incompatible with other operating systems.
-The produced binary is roughly 11.4KiB.
+The produced binary is roughly 11.2KiB.
 
 The Makefile builds and tests the executable; the same targets run in CI.
 
 ```
-make build      # nasm + ld.gold -s -static -N
+make build      # nasm + ld -s -static -N
 make test       # solve example_sudoku.txt and compare
 make test_5k    # 5000 puzzles from unsolved/ through validator.py
 ```
